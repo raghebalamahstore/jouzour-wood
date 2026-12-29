@@ -43,12 +43,6 @@ const ar = {
   notice: 'إعلان',
   grain: 'الخشب طبيعي، لذلك قد تختلف عروقه ولونه قليلاً عن الصورة.',
   more: 'قطع أخرى',
-  howTitle: 'كيف تطلب',
-  how: [
-    { name: 'اختر القطعة', text: 'والمقاس إذا كانت لوح تقطيع.' },
-    { name: 'أرسلها عبر واتساب', text: 'الرسالة مكتوبة وجاهزة، ومعها رابط القطعة.' },
-    { name: 'اتفق معنا', text: 'على السعر وموعد الاستلام من عدلون. لا يوجد توصيل.' },
-  ],
   rootsTitle: 'جذور اسمنا، ومنها نبدأ',
   roots:
     'كل قطعة تبدأ من شجرة: غصن أو جذر أو شريحة جذع. نقطعها ونصقلها بأيدينا في ورشتنا في عدلون، ونترك القشرة والعقد والشقوق ظاهرة، لأنها ما يميّز قطعتك عن غيرها.',
@@ -189,12 +183,6 @@ const en: typeof ar = {
   notice: 'Notice',
   grain: 'This is natural wood, so its grain and color can differ a little from the photo.',
   more: 'More pieces',
-  howTitle: 'How to order',
-  how: [
-    { name: 'Choose a piece', text: 'And the size, if it is a cutting board.' },
-    { name: 'Send it on WhatsApp', text: 'The message is already written, with a link to the piece.' },
-    { name: 'Agree with us', text: 'On the price and the day you pick it up in Aadloun. There is no delivery.' },
-  ],
   rootsTitle: 'Jouzour means roots, and that is where we start',
   roots:
     'Every piece begins as part of a tree: a branch, a root or a slice of trunk. We cut and sand it by hand in our workshop in Aadloun. The bark, knots and cracks stay, because they make your piece different from any other.',

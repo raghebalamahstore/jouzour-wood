@@ -87,27 +87,6 @@ export function Home({ products, categories }: Catalog) {
         </div>
         <img src="/photos/cage-lamp.webp" width="1000" height="1095" alt="" loading="lazy" />
       </section>
-
-      <section className="bg-tint py-16 md:py-24" aria-labelledby="how">
-        <div className="wrap">
-          <h2 id="how" className="text-3xl md:text-5xl">
-            {t.howTitle}
-          </h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
-            {t.how.map((step, i) => (
-              <li key={step.name} className="grid grid-cols-[auto_1fr] gap-x-4 border-t-2 border-ink pt-4">
-                <span className="font-display text-4xl leading-none font-bold text-main" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-xl">{step.name}</h3>
-                  <p className="mt-1 text-quiet">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
     </>
   );
 }

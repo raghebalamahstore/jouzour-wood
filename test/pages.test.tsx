@@ -56,7 +56,8 @@ test('home: opens with the pieces, in full rows, and without the sketch', () => 
   expect(['Lamps', 'Cutting boards', 'Knife holders', 'Clocks', 'Decor'].map(count)).toEqual([4, 4, 2, 2, 4]);
   expect(screen.queryByRole('heading', { name: 'Rackets' })).toBeNull();
   expect(screen.getByRole('link', { name: 'See all 13' }).getAttribute('href')).toBe('/en/pieces?show=board');
-  expect(screen.getByText(/There is no delivery/)).toBeTruthy();
+  // The shop did not want the steps of an order
+  expect(screen.queryByRole('heading', { name: 'How to order' })).toBeNull();
   cleanup();
   // A real photo brings the category to the home page
   open('/en', change('racket', { photo: '/picture/new' }));
