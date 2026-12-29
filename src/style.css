@@ -1,0 +1,617 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/rubik/wght.css';
+@import '@fontsource-variable/el-messiri/wght.css';
+
+/* The white theme, in the colors of the carved logo: burnt wood and honey wood */
+@theme {
+  --color-*: initial;
+  --color-page: #ffffff;
+  --color-ink: #2e1807;
+  --color-quiet: #6b5038;
+  --color-line: #e8d9c7;
+  --color-tint: #f8efe4;
+  --color-main: #5c3110;
+  --color-main-dark: #3f1e06;
+  /* Text on a main button */
+  --color-on: #ffffff;
+  --color-edge: #94785b;
+  --color-danger: #a3211b;
+  --color-root: #cf9452;
+  --font-display: 'El Messiri Variable', 'Rubik Variable', sans-serif;
+  --font-body: 'Rubik Variable', system-ui, sans-serif;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The wood of the logo, with its grain */
+[data-theme='wood'] {
+  --color-page: #dcae74;
+  --color-quiet: #50300f;
+  --color-line: #b98a50;
+  --color-tint: #cf9c5e;
+  --color-main: #4a2509;
+  --color-main-dark: #331704;
+  --color-edge: #7d5427;
+  --color-danger: #7d120b;
+}
+[data-theme='wood'] body {
+  background-image: url('/grain.svg');
+}
+/* The workshop in the evening. What is closer is lighter */
+[data-theme='night'] {
+  color-scheme: dark;
+  --color-page: #1f1207;
+  --color-ink: #f8ebdb;
+  --color-quiet: #d0b698;
+  --color-line: #4f3419;
+  --color-tint: #301d0d;
+  --color-main: #e2aa69;
+  --color-main-dark: #f0c48f;
+  --color-on: #1f1207;
+  --color-edge: #9c7b56;
+  --color-danger: #ff9f94;
+}
+/* The ground under every page. Its own colors, the same in each theme */
+.soil {
+  --color-page: #3b1f0a;
+  --color-ink: #fbefdf;
+  --color-quiet: #dcc1a0;
+  --color-line: #66421f;
+  --color-tint: #4b2a11;
+  --color-main: #e2aa69;
+  --color-main-dark: #f0c48f;
+  --color-on: #2e1807;
+  background: var(--color-page) url('/grain.svg');
+  color: var(--color-ink);
+}
+[data-theme='night'] .soil {
+  --color-page: #130a03;
+  --color-on: #130a03;
+}
+
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  :lang(ar) body,
+  body:lang(ar) {
+    line-height: 1.75;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-main);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 74rem;
+    margin-inline: auto;
+    padding-inline: max(1rem, env(safe-area-inset-left));
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1.5rem;
+    border: 2px solid var(--color-main);
+    border-radius: 4px;
+    background: var(--color-main);
+    color: var(--color-on);
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s var(--ease-soft);
+  }
+  /* The double ring around the logo */
+  .button:not(.second) {
+    box-shadow:
+      inset 0 0 0 2px var(--color-main),
+      inset 0 0 0 3px color-mix(in srgb, var(--color-on) 45%, transparent);
+  }
+  .button:hover {
+    background: var(--color-main-dark);
+  }
+  .button.second {
+    background: transparent;
+    color: var(--color-main);
+  }
+  .button.second:hover {
+    background: var(--color-main);
+    color: var(--color-on);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-main);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .link:hover {
+    color: var(--color-main-dark);
+    text-decoration-thickness: 3px;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 4px;
+    background: var(--color-page);
+    font-size: 1rem;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.375rem 1rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 4px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .choice:hover {
+    background: var(--color-tint);
+  }
+  .choice:is([aria-current], [aria-pressed='true'], :has(input:checked)) {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-page);
+  }
+  .choice:has(:focus-visible) {
+    outline: 3px solid var(--color-main);
+    outline-offset: 3px;
+  }
+
+  /* A picture that lights up a little, as if someone turned on a lamp beside it */
+  .photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-tint);
+  }
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(46 24 7 / 0.08);
+    background: radial-gradient(circle at 60% 35%, rgb(255 190 90 / 0.4), transparent 65%);
+    background-size: 0 0;
+    background-repeat: no-repeat;
+    opacity: 1;
+    pointer-events: none;
+  }
+  a:is(:hover, :focus-visible) .photo::after {
+    background-size: auto;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumb {
+    width: 4rem;
+    height: 4rem;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 2px solid transparent;
+  }
+  .thumb[aria-pressed='true'] {
+    border-color: var(--color-main);
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gone img {
+    filter: grayscale(0.7);
+    opacity: 0.55;
+  }
+
+  /* The question for the size of a board */
+  .ask {
+    width: min(24rem, calc(100vw - 2rem));
+    margin: auto;
+    border-radius: 8px;
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+  .ask::backdrop {
+    background: rgb(30 14 4 / 0.6);
+  }
+
+  .menu {
+    box-shadow: 0 10px 30px rgb(46 24 7 / 0.22);
+  }
+
+  /* The wall behind the 3D lamp */
+  .wall {
+    position: relative;
+    isolation: isolate;
+  }
+  .wall::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -30% -25% -8%;
+    background: radial-gradient(
+      closest-side at 56% 46%,
+      rgb(255 196 104 / 0.62),
+      rgb(255 208 134 / 0.3) 45%,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.7s var(--ease-soft);
+  }
+  .wall.lit::before {
+    opacity: 1;
+  }
+
+  /* The lamp that lights up */
+  .hero {
+    --lamp: min(44vw, 66svh, 38rem);
+    --x: 31%;
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: min(calc(100svh - 5.5rem), 54rem, 74vw);
+  }
+  .hero:dir(ltr) {
+    --x: 69%;
+  }
+  .hero-back {
+    position: absolute;
+    z-index: -1;
+    inset: -6rem 0 0;
+    overflow: clip;
+    mask: linear-gradient(transparent, #000 10rem);
+  }
+  /* A room with the light off */
+  .hero-back::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #2a1a0e;
+    opacity: 0.11;
+    transition: opacity 1.1s var(--ease-soft);
+  }
+  .lit .hero-back::before {
+    opacity: 0;
+  }
+  .glow,
+  .hero .rings {
+    position: absolute;
+    left: var(--x);
+    top: calc(6rem + (100% - 6rem) * 0.46);
+  }
+  .glow {
+    width: 94rem;
+    height: 94rem;
+    margin: -47rem 0 0 -47rem;
+    background: radial-gradient(
+      closest-side,
+      rgb(255 190 96 / 0.62),
+      rgb(255 211 145 / 0.3) 34%,
+      rgb(255 232 196 / 0.12) 62%,
+      transparent
+    );
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.9s var(--ease-soft),
+      transform 1.3s var(--ease-soft);
+  }
+  .lit .glow {
+    opacity: 1;
+    transform: none;
+  }
+  [data-theme='night'] .lit .glow {
+    opacity: 0.45;
+  }
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    width: 48%;
+    padding-block: 1rem 4rem;
+  }
+  .hero-lamp {
+    position: absolute;
+    left: var(--x);
+    top: 46%;
+    width: var(--lamp);
+    transform: translate(-50%, -50%);
+  }
+  .hero-lamp::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 8% -2% 6%;
+    height: 9%;
+    background: radial-gradient(closest-side, rgb(30 14 4 / 0.45), transparent);
+  }
+  .hero-lamp img {
+    width: 100%;
+    height: auto;
+  }
+  .hero-lamp .on {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .lit .on {
+    opacity: 1;
+  }
+  .hero-foot {
+    position: absolute;
+    left: var(--x);
+    bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    font-weight: 500;
+  }
+  .switch-knob {
+    width: 3.6rem;
+    height: 2rem;
+    padding: 0.25rem;
+    border-radius: 1rem;
+    background: var(--color-edge);
+    transition: background 0.3s;
+    direction: ltr;
+  }
+  .switch-knob::after {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s var(--ease-soft);
+  }
+  .lit .switch-knob {
+    background: var(--color-main);
+  }
+  .lit .switch-knob::after {
+    background: #ffc46b;
+    transform: translateX(1.6rem);
+  }
+  @media (width < 48rem) {
+    .hero {
+      --lamp: min(86vw, 26rem);
+      --x: 50% !important;
+      display: block;
+      min-height: 0;
+      padding-bottom: calc(var(--lamp) * 1.12 + 5.75rem);
+    }
+    .hero-text {
+      width: auto;
+      padding-block: 1rem 0;
+    }
+    .hero-lamp {
+      top: auto;
+      bottom: 4.5rem;
+      transform: translateX(-50%);
+    }
+    .glow,
+    .hero .rings {
+      top: calc(100% - 4.5rem - var(--lamp) * 0.56);
+    }
+    .glow {
+      width: 56rem;
+      height: 56rem;
+      margin: -28rem 0 0 -28rem;
+    }
+  }
+
+  /* The rings of the tree */
+  .rings {
+    width: calc(var(--lamp) * 4.1);
+    max-width: none;
+    height: calc(var(--lamp) * 4.1);
+    transform: translate(-50%, -50%);
+    fill: none;
+    stroke: var(--color-root);
+    stroke-width: 2.2;
+    pointer-events: none;
+  }
+  .rings path {
+    stroke-dasharray: 1;
+  }
+  /* Strong around the lamp, quiet behind the words */
+  .hero .rings {
+    mask: radial-gradient(closest-side, #000 27%, rgb(0 0 0 / 0.2) 40%, rgb(0 0 0 / 0.13));
+  }
+  .hero .rings path {
+    animation: grow 1.5s var(--ease-soft) both;
+  }
+
+  /* A plank of the shelf, with one piece on it */
+  .stand {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: clamp(17rem, 34vw, 28rem);
+    border-bottom: 10px solid;
+    border-image: linear-gradient(90deg, #c98d4f, #a8692f 40%, #c58546 70%, #a4652c) 1;
+  }
+  .stand img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cut,
+  .stand .cut {
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  .stand .room {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0 at 50% 60%);
+    transition: clip-path 0.55s var(--ease-soft);
+  }
+  @media (hover: hover) {
+    a:hover > .stand .room {
+      clip-path: circle(120% at 50% 60%);
+    }
+  }
+  a:focus-visible > .stand .room {
+    clip-path: circle(120% at 50% 60%);
+  }
+
+  /* The dark part of the home page */
+  .story {
+    --lamp: 26rem;
+    position: relative;
+    display: grid;
+    overflow: clip;
+    view-timeline: --story block;
+  }
+  .story > img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 32rem;
+    object-fit: cover;
+  }
+  .story-text {
+    position: relative;
+    align-self: center;
+    padding: 4rem max(1rem, calc((100vw - 74rem) / 2 + 1rem));
+  }
+  .story .rings {
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    opacity: 0.3;
+  }
+  @media (width >= 48rem) {
+    .story {
+      grid-template-columns: 1fr 1fr;
+      min-height: 40rem;
+    }
+    .story > img {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 50%;
+      max-height: none;
+    }
+    .story-text {
+      padding-inline-end: 3rem;
+    }
+    .story .rings {
+      top: 50%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .story .rings path {
+        animation: grow linear both;
+        animation-delay: 0s !important;
+        animation-timeline: --story;
+        animation-range: entry 20% cover 55%;
+      }
+    }
+  }
+
+  /* Roots that grow while the page moves. Without scroll animations they are simply there */
+  .root {
+    fill: none;
+    stroke: var(--color-root);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .roots {
+        view-timeline: --roots block;
+      }
+      .root {
+        animation: grow linear both;
+        animation-timeline: --roots;
+        animation-range: entry 35% cover 62%;
+      }
+      .root:nth-child(2) {
+        animation-range: entry 70% cover 68%;
+      }
+      .root:nth-child(3) {
+        animation-range: cover 40% cover 74%;
+      }
+    }
+  }
+}
+@keyframes grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Arabic letters are taller. Outside the layers, so the text sizes do not undo it */
+:is(h1, h2, h3):lang(ar) {
+  line-height: 1.35;
+}

@@ -1,9 +1,28 @@
 {
   "name": "jouzour-wood",
-  "compatibility_date": "2026-11-01",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "preview_urls": false,
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/photos/*",
+      "!/cut/*",
+      "!/favicon.png",
+      "!/logo.webp",
+      "!/logo-small.webp",
+      "!/grain.svg",
+      "!/lamp-off.webp",
+      "!/lamp-on.webp",
+      "!/og.jpg",
+    ],
+  },
+  // Cloudflare makes this database by itself at the first deploy
+  "d1_databases": [{ "binding": "DB", "database_name": "jouzour-wood" }],
 }
